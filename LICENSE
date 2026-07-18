@@ -1,0 +1,12 @@
+# Licensing
+
+This repository uses two licenses:
+
+- Files under `data/`, documentation, and schema descriptions are licensed
+  under Creative Commons Attribution-ShareAlike 4.0 International
+  (`CC-BY-SA-4.0`). See `LICENSES/CC-BY-SA-4.0.txt`.
+- Python helper scripts and their tests are licensed under the MIT License.
+  See `LICENSES/MIT.txt`.
+
+GrammarDB attribution and source-release information are recorded in
+`docs/SOURCE_AND_LICENSE.md`.

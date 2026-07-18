@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "adjudications": 2454,
+    "analyses": 14291,
+    "candidate_cardinality": {
+      "2": 2400,
+      "3": 54
+    },
+    "candidate_only_candidates": 2677,
+    "candidate_only_per_homograph": {
+      "1": 2237,
+      "2": 211,
+      "3": 6
+    },
+    "candidates": 4962,
+    "homographs": 2454,
+    "production_supported_candidates": 2285
+  },
+  "decision_template_sha256": "e9f19d26950ff0869bfef344ec055e680aec2e20fbda5cd84ce1abd31e4bf8cb",
+  "dictionary_version": "RELEASE-202601",
+  "files": {
+    "adjudications.jsonl": "f8cca3a51bd9f66c843f5d9a8e4bc0b4b18514e2b6e5083962af797b4f32d5ef",
+    "analyses.jsonl": "e86c3a9fe8afc6c9fe9f6f3b833b45bdf09f8e2f1a7bdef1d2ed54ce7ba043c5",
+    "candidates.jsonl": "a93b9cfdb55e2e0ebdadbf321bcb4911913a61385b427c94a91ff14b497137a6",
+    "homographs.jsonl": "1363fa785770921f875ba26be321a4f5bbcade910e0f7ba9a32f4ee9f8821197",
+    "review-items.jsonl": "0cd920e25455b4d7d66b10bb0e6b1836f0d8f359088bf163c823449a50e07e51"
+  },
+  "generator": {
+    "homograph_bel_commit": "44dfbdf6f1c1d7ac064132f43893b51559ef3240",
+    "name": "HomographBel Dictionary Candidate QA bundle builder",
+    "version": "1.0.0"
+  },
+  "licenses": {
+    "data_and_documentation": "CC-BY-SA-4.0",
+    "helper_scripts": "MIT"
+  },
+  "logical_hash": "7220e7410cea9f59f056d3bbeb14d20e2ce6944a6ee9a79f1bc92692158a6489",
+  "schema_version": "dictionary-candidate-review-v1",
+  "selection_rule": "homograph.status == contextual and any(candidate.lifecycle_status == candidate_only)",
+  "source_dictionary_logical_hash": "c0b5ddedb74bc0bf22e9a538c0ca0eafa076d8bbc7411422a174ffb89e92fc27"
+}

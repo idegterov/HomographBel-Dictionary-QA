@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/idegterov/HomographBel-Dictionary-QA/schemas/candidate-review-decision.schema.json",
+  "title": "HomographBel candidate review decision v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dictionary_version",
+    "dictionary_logical_hash",
+    "homograph_id",
+    "official_surface",
+    "variant_id",
+    "official_stressed",
+    "current_lifecycle_status",
+    "decision",
+    "duplicate_of_variant_id",
+    "evidence",
+    "evidence_source",
+    "reviewer",
+    "reviewed_at",
+    "reviewer_note",
+    "review_schema_version"
+  ],
+  "properties": {
+    "dictionary_version": {"const": "RELEASE-202601"},
+    "dictionary_logical_hash": {
+      "const": "c0b5ddedb74bc0bf22e9a538c0ca0eafa076d8bbc7411422a174ffb89e92fc27"
+    },
+    "homograph_id": {"type": "string", "pattern": "^h_[0-9a-f]{20}$"},
+    "official_surface": {"type": "string", "minLength": 1},
+    "variant_id": {"type": "string", "pattern": "^v_[0-9a-f]{20}$"},
+    "official_stressed": {"type": "string", "minLength": 2},
+    "current_lifecycle_status": {"const": "candidate_only"},
+    "decision": {
+      "enum": ["production_supported", "rejected", "duplicate_of", "needs_follow_up"]
+    },
+    "duplicate_of_variant_id": {"type": "string"},
+    "evidence": {"type": "string", "minLength": 1},
+    "evidence_source": {"type": "string", "minLength": 1},
+    "reviewer": {"type": "string", "minLength": 1},
+    "reviewed_at": {"type": "string", "format": "date"},
+    "reviewer_note": {"type": "string", "minLength": 1},
+    "review_schema_version": {"const": "dictionary-candidate-review-v1"}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"decision": {"const": "duplicate_of"}},
+        "required": ["decision"]
+      },
+      "then": {
+        "properties": {
+          "duplicate_of_variant_id": {
+            "type": "string",
+            "pattern": "^v_[0-9a-f]{20}$"
+          }
+        }
+      },
+      "else": {
+        "properties": {"duplicate_of_variant_id": {"const": ""}}
+      }
+    }
+  ]
+}
